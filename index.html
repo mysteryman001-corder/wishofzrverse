@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Zephyric Love Mission 💖 GOD LEVEL v4</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins;
+  background:#050510;
+  color:white;
+  overflow:hidden;
+}
+
+/* SCREEN SYSTEM */
+.screen{
+  display:none;
+  height:100vh;
+  width:100%;
+  position:absolute;
+  top:0;
+  left:0;
+  text-align:center;
+  padding-top:50px;
+}
+
+.active{
+  display:block;
+  animation:fade .5s ease;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:scale(1.05);}
+  to{opacity:1; transform:scale(1);}
+}
+
+/* TITLE */
+h1{
+  font-family:'Great Vibes', cursive;
+  font-size:54px;
+  color:#ff4d6d;
+  text-shadow:0 0 25px #ff4d6d;
+}
+
+/* BUTTONS */
+button{
+  padding:12px 18px;
+  margin:8px;
+  border:none;
+  border-radius:12px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+}
+
+/* LETTER GAME */
+#letters{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  max-width:420px;
+  margin:auto;
+  margin-top:30px;
+}
+
+.tile{
+  width:60px;
+  height:60px;
+  margin:8px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#1b1f2e;
+  border-radius:12px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+.good{background:#2ecc71!important;}
+.bad{background:#e74c3c!important;}
+
+/* HEARTS */
+.heart{
+  position:absolute;
+  font-size:26px;
+  animation:fall 3s linear;
+}
+
+@keyframes fall{
+  from{transform:translateY(-50px);}
+  to{transform:translateY(100vh);}
+}
+
+/* FINAL */
+#final{
+  background:radial-gradient(circle,#ffffff,#1a1a40);
+}
+
+.finalCard{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  padding:40px;
+  background:rgba(255,255,255,0.08);
+  border-radius:20px;
+  backdrop-filter:blur(15px);
+}
+
+/* POPUP FIXED */
+.popup{
+  position:fixed;
+  top:20%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(0,0,0,0.95);
+  color:#fff;
+  padding:18px 25px;
+  border-radius:12px;
+  display:none;
+  z-index:9999;
+  box-shadow:0 0 20px rgba(255,77,109,0.6);
+}
+
+.popup.show{
+  display:block;
+  animation:pop .25s ease;
+}
+
+@keyframes pop{
+  from{transform:translate(-50%,-60%) scale(0.8); opacity:0;}
+  to{transform:translate(-50%,-50%) scale(1); opacity:1;}
+}
+
+/* PARTICLES */
+.particle{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:#ffd700;
+  border-radius:50%;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(100vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro" class="screen active">
+  <h1>💖 Zr-verse Love Mission</h1>
+  <button onclick="start()">Start</button>
+</div>
+
+<!-- GAME 1 -->
+<div id="game1" class="screen">
+  <h2>🔤 Tap Sequence: I LOVE YOU SR</h2>
+  <div id="letters"></div>
+</div>
+
+<!-- GAME 2 -->
+<div id="game2" class="screen">
+  <h2>💖 Catch Hearts (20)</h2>
+  <div id="counter">0 / 20</div>
+</div>
+
+<!-- GAME 3 -->
+<div id="game3" class="screen">
+  <h2>💬 Who is SR to you?</h2>
+  <button onclick="friend()">Just Friend</button>
+  <button onclick="lover()">My Lover ❤️</button>
+</div>
+
+<!-- GAME 4 -->
+<div id="game4" class="screen">
+  <h2>💌 Will you accept SR as your lifepartner?</h2>
+  <button onclick="yes()">Sure</button>
+  <button onclick="no()">Never</button>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="screen">
+  <div class="finalCard">
+    <h1>💖 Advanced Happiee Birthday Zephyric</h1>
+    <p>Just 2 Days to go ⏳</p>
+  </div>
+</div>
+
+<!-- POPUP FIXED -->
+<div id="popup" class="popup"></div>
+
+<script>
+
+let hearts=0;
+let heartStarted=false;
+
+/* SCREEN ENGINE */
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+/* POPUP SYSTEM (FIXED) */
+function popup(msg){
+  let p=document.getElementById("popup");
+  p.innerText=msg;
+  p.classList.add("show");
+
+  setTimeout(()=>{
+    p.classList.remove("show");
+  },2000);
+}
+
+/* START */
+function start(){
+  game1();
+}
+
+/* ================= GAME 1 ================= */
+function game1(){
+  show("game1");
+
+  const phrase="ILOVEYOUSR";
+  let index=0;
+
+  let letters=phrase.split("");
+  const pool="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+  while(letters.length<26){
+    letters.push(pool[Math.floor(Math.random()*pool.length)]);
+  }
+
+  letters.sort(()=>Math.random()-0.5);
+
+  let box=document.getElementById("letters");
+  box.innerHTML="";
+
+  letters.forEach(ch=>{
+    let t=document.createElement("div");
+    t.className="tile";
+    t.innerText=ch;
+
+    let used=false;
+
+    t.onclick=()=>{
+
+      if(used) return;
+
+      if(ch===phrase[index]){
+        t.classList.add("good");
+        index++;
+        used=true;
+
+        if(index===phrase.length){
+          popup("💖 Perfect! it's true zephyric");
+          setTimeout(()=>game2(),800);
+          startHearts();
+          startParticles();
+        }
+
+      }else{
+        t.classList.add("bad");
+        popup("❌ Wrong letter! Try again carefully");
+      }
+    };
+
+    box.appendChild(t);
+  });
+}
+
+/* ================= GAME 2 ================= */
+function startHearts(){
+
+  if(heartStarted) return;
+  heartStarted=true;
+
+  setInterval(()=>{
+
+    if(hearts>=20 || !document.getElementById("game2").classList.contains("active")) return;
+
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerText="❤️";
+    h.style.left=Math.random()*window.innerWidth+"px";
+
+    h.onclick=()=>{
+      hearts++;
+      document.getElementById("counter").innerText=hearts+" / 20";
+
+      if(hearts===20){
+        popup("💖 Amazing! All hearts collected");
+        setTimeout(()=>game3(),900);
+      }
+
+      h.remove();
+    };
+
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),3000);
+
+  },300);
+}
+
+function game2(){ show("game2"); }
+
+/* ================= GAME 3 ================= */
+function game3(){ show("game3"); }
+
+function friend(){
+  popup("❌ don't joke ya!😑");
+}
+
+function lover(){
+  game4();
+}
+
+/* ================= GAME 4 ================= */
+function game4(){ show("game4"); }
+
+function yes(){
+  popup("💖 SR has already reached your heart Zephyric...");
+  setTimeout(()=>final(),1200);
+}
+
+function no(){
+  popup("😂 Funny answer!");
+}
+
+/* ================= FINAL ================= */
+function final(){ show("final"); }
+
+/* ================= PARTICLES ================= */
+function startParticles(){
+  for(let i=0;i<40;i++){
+    let p=document.createElement("div");
+    p.className="particle";
+    p.style.left=Math.random()*window.innerWidth+"px";
+    document.body.appendChild(p);
+  }
+}
+
+</script>
+
+</body>
+</html>
